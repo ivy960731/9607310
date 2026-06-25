@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduStream Online Course Platform Standalone Demo">
+  <title>EduStream | 頂尖線上學習與影音課程平台 (單檔展示版)</title>
+  
+  <!-- Font Imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* CSS variables identical to original stylesheet */
+    :root {
+      --bg-primary: #020617;
+      --bg-secondary: #0b1329;
+      --bg-tertiary: #1e293b;
+      --bg-glass: rgba(15, 23, 42, 0.6);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-focus: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #6366f1;
+      --accent-secondary: #a855f7;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --navbar-height: 70px;
+      --sidebar-width: 260px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.8);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Core Layouts */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .main-layout {
+      display: flex;
+      flex: 1;
+      margin-top: var(--navbar-height);
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 2rem;
+      margin-left: var(--sidebar-width);
+      min-height: calc(100vh - var(--navbar-height));
+      transition: var(--transition);
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.7), var(--accent-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: white;
+      box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px 0 rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+      border-color: var(--text-muted);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--text-muted);
+    }
+
+    .input-with-icon .form-input {
+      padding-left: 2.75rem;
+    }
+
+    /* Grid & Badges */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-indigo { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+    .badge-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+    /* Navbar */
+    .navbar-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--navbar-height);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .sidebar-toggle-btn {
+      display: none;
+      color: var(--text-secondary);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon-bg {
+      background: var(--accent-gradient);
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-svg { color: white; }
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar-placeholder {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 2px solid var(--border-glass);
+    }
+
+    /* Sidebar */
+    .sidebar-container {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      z-index: 90;
+      transition: var(--transition);
+    }
+
+    .sidebar-header-spacer { height: var(--navbar-height); }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.5rem 1rem;
+      flex: 1;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .sidebar-link:hover, .sidebar-link.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .sidebar-link.active {
+      color: white;
+      background: var(--accent-gradient);
+    }
+
+    /* Course Card */
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-image-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      overflow: hidden;
+    }
+
+    .card-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .course-card:hover .card-image { transform: scale(1.05); }
+    .card-badge { position: absolute; top: 12px; left: 12px; }
+    .card-content {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-instructor { font-size: 0.8rem; color: var(--text-muted); }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      height: 3.1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-desc-short {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .card-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 0.75rem;
+      margin-top: auto;
+    }
+
+    .stat-item { display: flex; align-items: center; gap: 0.25rem; }
+    .stat-item.rating span { color: var(--warning); font-weight: 600; }
+
+    .card-progress-section { margin-top: 1rem; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 0.75rem; }
+    .progress-percent { color: var(--success); font-weight: 600; }
+    .progress-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 9999px; overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--success); }
+    .card-price-section { margin-top: 1rem; font-size: 1.2rem; font-weight: 800; }
+    .card-footer { padding: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+    /* Catalog Page */
+    .catalog-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .hero-content { flex: 1; max-width: 600px; z-index: 10; }
+    .catalog-hero h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.25; margin-bottom: 1rem; }
+    .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .catalog-hero p { color: var(--text-secondary); font-size: 1.1rem; }
+    
+    .catalog-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box-wrapper { position: relative; display: flex; align-items: center; }
+    .search-icon { position: absolute; left: 1.25rem; color: var(--text-muted); }
+    .search-input-field { width: 100%; padding: 0.85rem 1rem 0.85rem 3rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: var(--text-primary); }
+    .category-filters { display: flex; align-items: center; gap: 1rem; }
+    .filter-chips { display: flex; gap: 0.5rem; }
+    
+    .filter-chip {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: 9999px;
+      transition: var(--transition);
+    }
+    .filter-chip.active { background: var(--accent-gradient); color: white; }
+
+    /* Dashboard Page */
+    .dashboard-container { display: flex; flex-direction: column; gap: 2.5rem; }
+    .dashboard-header-section { display: flex; justify-content: space-between; align-items: center; }
+    .dashboard-greeting { font-size: 2.2rem; }
+    .dashboard-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+    .stat-card { display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem; }
+    .stat-icon-wrapper { padding: 1rem; border-radius: var(--radius-md); }
+    .purple-glow { background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.2); }
+    .emerald-glow { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); }
+    .indigo-glow { background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); }
+    
+    .stat-value { font-size: 2rem; font-weight: 800; }
+    .enrolled-courses-list { display: flex; flex-direction: column; gap: 1rem; }
+    .enrolled-course-item { display: flex; align-items: center; padding: 1.25rem; gap: 1.5rem; }
+    .enrolled-course-thumb { width: 140px; height: 85px; object-fit: cover; border-radius: var(--radius-md); }
+    .enrolled-course-details { flex: 1; }
+    .enrolled-progress-container { display: flex; align-items: center; gap: 1rem; max-width: 480px; }
+    .enrolled-progress-bar-wrapper { flex: 1; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 9999px; overflow: hidden; }
+    .enrolled-progress-bar { height: 100%; background: var(--success); }
+
+    /* Course Detail Page */
+    .detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+    .video-player-section { overflow: hidden; display: flex; flex-direction: column; margin-bottom: 2rem; }
+    .course-video-element { width: 100%; aspect-ratio: 16/9; background: black; }
+    .video-details-bar { padding: 1.5rem; border-top: 1px solid var(--border-glass); }
+    
+    .course-hero-banner {
+      padding: 4rem 3rem;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-height: 320px;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .enrollment-card { padding: 2rem; text-align: center; }
+    .enroll-price { font-size: 2.2rem; font-weight: 800; margin: 0.5rem 0 1.5rem 0; }
+    .enroll-features { text-align: left; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.75rem; font-size: 0.9rem; color: var(--text-secondary); }
+    
+    .progress-status-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+    .p-accent { font-size: 1.6rem; font-weight: 800; color: var(--success); }
+    .progress-bar-container { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 9999px; overflow: hidden; margin: 0.75rem 0; }
+    .progress-bar-fill { height: 100%; background: var(--success); }
+
+    .syllabus-card { padding: 1.5rem; }
+    .module-group { border: 1px solid var(--border-glass); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 0.75rem; }
+    .module-header { padding: 1rem; background: rgba(255, 255, 255, 0.02); display: flex; justify-content: space-between; align-items: center; font-weight: 600; cursor: pointer; }
+    .lectures-list { background: rgba(0, 0, 0, 0.2); border-top: 1px solid var(--border-glass); }
+    .lecture-item { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; }
+    .lecture-item.active { background: rgba(99, 102, 241, 0.1); color: #818cf8; border-left: 3px solid var(--border-focus); }
+    
+    .lec-left { display: flex; align-items: center; gap: 0.75rem; }
+    .checkbox-btn { color: var(--text-muted); cursor: pointer; }
+    .checkbox-btn.checked { color: var(--success); }
+
+    /* Auth Page */
+    .auth-page-container { display: flex; align-items: center; justify-content: center; min-height: 70vh; }
+    .auth-card { width: 100%; max-width: 440px; padding: 2.5rem; }
+    .auth-header { text-align: center; margin-bottom: 2rem; }
+    .auth-header h2 { font-size: 1.75rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.25rem; }
+    .role-option { border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 0.75rem 0.5rem; text-align: center; cursor: pointer; }
+    .role-option.selected { border-color: var(--border-focus); background: rgba(99, 102, 241, 0.1); color: #818cf8; }
+
+    /* Profile Page */
+    .profile-container { display: flex; justify-content: center; align-items: center; padding: 2rem 0; }
+    .profile-card { width: 100%; max-width: 480px; padding: 3rem 2.5rem; display: flex; flex-direction: column; align-items: center; }
+    .profile-avatar-large { width: 90px; height: 90px; border-radius: 50%; background: var(--accent-gradient); color: white; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 1.5rem; }
+    .profile-details-list { width: 100%; display: flex; flex-direction: column; gap: 1.5rem; margin: 2rem 0; }
+    .profile-detail-item { display: flex; align-items: center; gap: 1.25rem; }
+    .detail-texts { display: flex; flex-direction: column; }
+    .detail-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar-toggle-btn { display: block; }
+      .sidebar-container { transform: translateX(-100%); }
+      .sidebar-container.open { transform: translateX(0); }
+      .content-area { margin-left: 0; padding: 1.5rem; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .dashboard-stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- NAVBAR -->
+    <header class="navbar-container">
+      <div class="nav-left">
+        <button id="sidebarToggle" class="sidebar-toggle-btn">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="nav-logo" style="cursor: pointer;" onclick="showPage('catalog')">
+          <div class="logo-icon-bg">
+            <i data-lucide="book-open" class="logo-svg"></i>
+          </div>
+          <span class="logo-text">EduStream</span>
+        </div>
+      </div>
+
+      <div class="nav-right" id="navbarRight">
+        <!-- Dyn contents -->
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar-container" id="sidebar">
+        <div class="sidebar-header-spacer"></div>
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active" id="nav-catalog" onclick="showPage('catalog')">
+            <i data-lucide="compass"></i>
+            <span>探索課程</span>
+          </a>
+          <a href="#" class="sidebar-link" id="nav-dashboard" onclick="showPage('dashboard')" style="display: none;">
+            <i data-lucide="layout-dashboard"></i>
+            <span>學習主頁</span>
+          </a>
+          <a href="#" class="sidebar-link" id="nav-profile" onclick="showPage('profile')" style="display: none;">
+            <i data-lucide="user-circle"></i>
+            <span>個人檔案</span>
+          </a>
+        </nav>
+        
+        <div class="sidebar-footer" id="sidebarFooter" style="display: none;">
+          <!-- Dyn footer -->
+        </div>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <main class="content-area" id="mainContent">
+        <!-- Pages get rendered here by JavaScript -->
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript Simulator logic -->
+  <script>
+    // State management simulator
+    let state = {
+      currentUser: JSON.parse(localStorage.getItem('demo_user')) || null,
+      enrollments: JSON.parse(localStorage.getItem('demo_enrollments')) || {}, // courseId -> array of completed lectures
+      activeCategory: 'All',
+      searchTerm: ''
+    };
+
+    const courses = [
+      {
+        id: "course-1",
+        title: "Full-Stack Web Development Mastery | 全端網頁開發大師班",
+        description: "從網頁基礎 HTML/CSS 開始，一路深入 React、Node.js、Express 與資料庫設計。本課程將帶領你親手開發多個業界級專案，成為具備獨立開發能力的頂尖全端工程師。",
+        instructor: "Alex Chen",
+        category: "Web Development",
+        price: 3200,
+        rating: 4.8,
+        studentsCount: 1240,
+        duration: "42 小時",
+        thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=60",
+        syllabus: [
+          {
+            id: "module-1-1",
+            title: "第一章：前端基礎與語意化網頁建構",
+            lectures: [
+              { id: "lec-1-1-1", title: "1-1 HTML5 語意化標籤與 SEO 優化結構", duration: "15:20", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" },
+              { id: "lec-1-1-2", title: "1-2 CSS3 Flexbox 與 Grid 響應式佈局心法", duration: "25:40", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" },
+              { id: "lec-1-1-3", title: "1-3 CSS 變數與現代 CSS 設計系統建構", duration: "18:15", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" }
+            ]
+          },
+          {
+            id: "module-1-2",
+            title: "第二章：JavaScript 核心與非同步編程",
+            lectures: [
+              { id: "lec-1-2-1", title: "2-1 ES6+ 必學語法與陣列方法精華", duration: "22:10", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" },
+              { id: "lec-1-2-2", title: "2-2 Promise 與 Async/Await 詳解", duration: "30:05", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "course-2",
+        title: "UI/UX Design Masterclass | UI/UX 介面設計美學實戰",
+        description: "學習 Figma 業界標準設計工具，掌握色彩學、網格系統、視覺階層、原型設計與使用者體驗（UX）研究心法。這門課將教你如何做出兼具美感與實用性的數位產品介面。",
+        instructor: "Sarah Wu",
+        category: "Design",
+        price: 2600,
+        rating: 4.9,
+        studentsCount: 850,
+        duration: "18 小時",
+        thumbnail: "https://images.unsplash.com/photo-1561070791-26c113006238?w=800&auto=format&fit=crop&q=60",
+        syllabus: [
+          {
+            id: "module-2-1",
+            title: "第一章：UI/UX 設計基本觀念與 Figma 入門",
+            lectures: [
+              { id: "lec-2-1-1", title: "1-1 UI 與 UX 的區別與核心設計流程", duration: "12:10", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" },
+              { id: "lec-2-1-2", title: "1-2 Figma 介面導覽與基礎工具操作", duration: "19:45", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "course-3",
+        title: "AI & Machine Learning Foundations | AI 與機器學習入門實戰",
+        description: "由淺入深學習人工智慧的世界。從 Python 資料科學基礎，到 Scikit-Learn 的預測模型、TensorFlow 與 PyTorch 的神經網路。適合想跨足人工智慧與大數據領域的學習者。",
+        instructor: "Dr. David Kao",
+        category: "Data Science",
+        price: 3800,
+        rating: 4.7,
+        studentsCount: 620,
+        duration: "28 小時",
+        thumbnail: "https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=800&auto=format&fit=crop&q=60",
+        syllabus: [
+          {
+            id: "module-3-1",
+            title: "第一章：Python 資料科學必備基礎",
+            lectures: [
+              { id: "lec-3-1-1", title: "1-1 NumPy 矩陣運算與數據整理", duration: "18:50", videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Page Switching Router
+    function showPage(pageName, param = null) {
+      // Toggle sidebar highlights
+      document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+      const activeLink = document.getElementById(`nav-${pageName}`);
+      if (activeLink) activeLink.classList.add('active');
+
+      const container = document.getElementById('mainContent');
+      
+      if (pageName === 'catalog') {
+        renderCatalog(container);
+      } else if (pageName === 'dashboard') {
+        if (!state.currentUser) return showPage('login');
+        renderDashboard(container);
+      } else if (pageName === 'profile') {
+        if (!state.currentUser) return showPage('login');
+        renderProfile(container);
+      } else if (pageName === 'login') {
+        renderLogin(container);
+      } else if (pageName === 'register') {
+        renderRegister(container);
+      } else if (pageName === 'course-detail') {
+        renderCourseDetail(container, param);
+      }
+
+      // Close mobile sidebar
+      document.getElementById('sidebar').classList.remove('open');
+      lucide.createIcons();
+    }
+
+    // Header & Sidebar Visibility Update
+    function updateLayoutState() {
+      const navRight = document.getElementById('navbarRight');
+      const navDashboard = document.getElementById('nav-dashboard');
+      const navProfile = document.getElementById('nav-profile');
+      const sidebarFooter = document.getElementById('sidebarFooter');
+
+      if (state.currentUser) {
+        navDashboard.style.display = 'flex';
+        navProfile.style.display = 'flex';
+        
+        navRight.innerHTML = `
+          <div class="user-menu">
+            <span class="nav-welcome">你好, <strong class="welcome-name">${state.currentUser.name}</strong></span>
+            <div class="avatar-placeholder">${state.currentUser.name.charAt(0).toUpperCase()}</div>
+            <button onclick="handleLogout()" class="btn-logout" title="登出">
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        `;
+
+        sidebarFooter.style.display = 'block';
+        sidebarFooter.innerHTML = `
+          <div class="user-profile-summary">
+            <div class="summary-avatar">${state.currentUser.name.charAt(0).toUpperCase()}</div>
+            <div class="summary-info">
+              <span class="summary-name">${state.currentUser.name}</span>
+              <span class="summary-role">學生</span>
+            </div>
+          </div>
+        `;
+      } else {
+        navDashboard.style.display = 'none';
+        navProfile.style.display = 'none';
+        sidebarFooter.style.display = 'none';
+
+        navRight.innerHTML = `
+          <div class="auth-btns">
+            <button onclick="showPage('login')" class="btn btn-secondary">登入</button>
+            <button onclick="showPage('register')" class="btn btn-primary">註冊學習</button>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      localStorage.removeItem('demo_user');
+      updateLayoutState();
+      showPage('catalog');
+    }
+
+    // Mobile Sidebar Drawer toggler
+    document.getElementById('sidebarToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    /* ========================== PAGE RENDERERS ========================== */
+    
+    // 1. Catalog Page
+    function renderCatalog(container) {
+      const filtered = courses.filter(c => {
+        const matchesCategory = state.activeCategory === 'All' || c.category === state.activeCategory;
+        const matchesSearch = c.title.toLowerCase().includes(state.searchTerm.toLowerCase()) || 
+                              c.instructor.toLowerCase().includes(state.searchTerm.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      const categories = ['All', 'Web Development', 'Design', 'Data Science'];
+
+      container.innerHTML = `
+        <div class="catalog-container animate-fade-in">
+          <section class="catalog-hero glass-panel">
+            <div class="hero-content">
+              <span class="hero-tagline badge badge-indigo">🎓 線上學習大廳</span>
+              <h1>探索最新實戰技能，<br><span class="gradient-text">引領下一代技術浪潮</span></h1>
+              <p>精選優質全端課程，提供完整互動進度追蹤功能。</p>
+            </div>
+          </section>
+
+          <div class="catalog-toolbar glass-panel">
+            <div class="search-box-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" class="search-input-field" id="searchInput" placeholder="搜尋課程名稱、關鍵字或講師..." value="${state.searchTerm}">
+            </div>
+
+            <div class="category-filters">
+              <i data-lucide="sliders-horizontal" class="toolbar-filter-icon"></i>
+              <div class="filter-chips">
+                ${categories.map(cat => `
+                  <button class="filter-chip ${state.activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">
+                    ${cat === 'All' ? '全部課程' : cat}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <h2>精選課程 (${filtered.length})</h2>
+          <div class="grid-layout">
+            ${filtered.map(course => {
+              const enrolled = !!state.enrollments[course.id];
+              const progress = state.enrollments[course.id] || [];
+              const totalLectures = course.syllabus.reduce((acc, m) => acc + m.lectures.length, 0);
+              const percent = totalLectures > 0 ? Math.round((progress.length / totalLectures) * 100) : 0;
+
+              return `
+                <div class="course-card glass-panel">
+                  <div class="card-image-wrapper">
+                    <img src="${course.thumbnail}" alt="${course.title}" class="card-image">
+                    <span class="card-badge badge badge-indigo">${course.category}</span>
+                  </div>
+                  <div class="card-content">
+                    <span class="card-instructor">講師: ${course.instructor}</span>
+                    <h3 class="card-title">${course.title.split('|')[0]}</h3>
+                    <p class="card-desc-short">${course.description.substring(0, 50)}...</p>
+                    
+                    ${enrolled ? `
+                      <div class="card-progress-section">
+                        <div class="progress-labels">
+                          <span>已完成 ${progress.length}/${totalLectures} 單元</span>
+                          <span class="progress-percent">${percent}%</span>
+                        </div>
+                        <div class="progress-track">
+                          <div class="progress-bar" style="width: ${percent}%"></div>
+                        </div>
+                      </div>
+                    ` : `
+                      <div class="card-price-section">NT$ ${course.price.toLocaleString()}</div>
+                    `}
+                  </div>
+                  <div class="card-footer">
+                    <button class="btn ${enrolled ? 'btn-secondary' : 'btn-primary'} btn-block" onclick="showPage('course-detail', '${course.id}')">
+                      <span>${enrolled ? '繼續學習' : '探索詳情'}</span>
+                      <i data-lucide="arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      // Setup live search event listener
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchTerm = e.target.value;
+        // Throttle/render catalog inside grid to avoid full redraw if preferred, but redrawing catalog is fine here
+        renderCatalogGrid();
+      });
+    }
+
+    function renderCatalogGrid() {
+      showPage('catalog');
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      showPage('catalog');
+    }
+
+    // 2. Dashboard Page
+    function renderDashboard(container) {
+      const enrolled = courses.filter(c => !!state.enrollments[c.id]);
+      const recommended = courses.filter(c => !state.enrollments[c.id]);
+
+      let totalLectures = 0;
+      let completedLectures = 0;
+      enrolled.forEach(c => {
+        totalLectures += c.syllabus.reduce((acc, m) => acc + m.lectures.length, 0);
+        completedLectures += (state.enrollments[c.id] || []).length;
+      });
+      const overallPercent = totalLectures > 0 ? Math.round((completedLectures / totalLectures) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="dashboard-container animate-fade-in">
+          <div class="dashboard-header-section">
+            <div>
+              <h1 class="dashboard-greeting">歡迎回來，<span class="gradient-text">${state.currentUser.name}</span> 👋</h1>
+              <p>今日也是個適合學習新知識的好日子！</p>
+            </div>
+            <button class="btn btn-primary" onclick="showPage('catalog')">瀏覽更多課程</button>
+          </div>
+
+          <div class="dashboard-stats-grid">
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper purple-glow">
+                <i data-lucide="graduation-cap" style="color: #c084fc;"></i>
+              </div>
+              <div class="stat-info">
+                <span>加入課程</span>
+                <span class="stat-value">${enrolled.length}</span>
+              </div>
+            </div>
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper emerald-glow">
+                <i data-lucide="award" style="color: #34d399;"></i>
+              </div>
+              <div class="stat-info">
+                <span>已完成單元</span>
+                <span class="stat-value">${completedLectures}</span>
+              </div>
+            </div>
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper indigo-glow">
+                <i data-lucide="activity" style="color: #818cf8;"></i>
+              </div>
+              <div class="stat-info">
+                <span>學習進度</span>
+                <span class="stat-value">${overallPercent}%</span>
+              </div>
+            </div>
+          </div>
+
+          <h2>我的學習課程</h2>
+          ${enrolled.length === 0 ? `
+            <div class="dashboard-empty-state glass-panel" style="padding: 4rem; text-align: center;">
+              <i data-lucide="graduation-cap" size="48" style="margin-bottom: 1rem; color: var(--text-muted);"></i>
+              <h3>目前尚未加入任何課程</h3>
+              <p>去探索感興趣的領域，開始建立你的第一門學科吧！</p>
+              <button onclick="showPage('catalog')" class="btn btn-primary" style="margin-top: 1rem;">前往探索課程</button>
+            </div>
+          ` : `
+            <div class="enrolled-courses-list">
+              ${enrolled.map(c => {
+                const totalLec = c.syllabus.reduce((acc, m) => acc + m.lectures.length, 0);
+                const progressLec = (state.enrollments[c.id] || []).length;
+                const percent = totalLec > 0 ? Math.round((progressLec / totalLec) * 100) : 0;
+                return `
+                  <div class="enrolled-course-item glass-panel">
+                    <img src="${c.thumbnail}" alt="" class="enrolled-course-thumb">
+                    <div class="enrolled-course-details">
+                      <h4>${c.title.split('|')[0]}</h4>
+                      <div class="enrolled-progress-container">
+                        <div class="enrolled-progress-bar-wrapper">
+                          <div class="enrolled-progress-bar" style="width: ${percent}%"></div>
+                        </div>
+                        <span>已完成 ${progressLec}/${totalLec} (${percent}%)</span>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showPage('course-detail', '${c.id}')">繼續學習</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // 3. Login Page
+    function renderLogin(container) {
+      container.innerHTML = `
+        <div class="auth-page-container animate-fade-in">
+          <div class="auth-card glass-panel">
+            <div class="auth-header">
+              <h2>歡迎回來</h2>
+              <p>請輸入您的帳號密碼以登入</p>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)">
+              <div class="form-group">
+                <label>電子信箱</label>
+                <input type="email" id="loginEmail" required class="form-input" placeholder="name@example.com" value="student@edustream.com">
+              </div>
+              <div class="form-group">
+                <label>密碼</label>
+                <input type="password" id="loginPassword" required class="form-input" placeholder="••••••••" value="123456">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">登入帳戶</button>
+            </form>
+            <div class="auth-footer">
+              <span>還沒有帳戶？</span>
+              <a href="#" onclick="showPage('register')" class="auth-switch-link">立即註冊</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      // Mock login validation
+      const user = {
+        name: email.split('@')[0],
+        email: email,
+        role: 'student'
+      };
+      state.currentUser = user;
+      localStorage.setItem('demo_user', JSON.stringify(user));
+      updateLayoutState();
+      showPage('dashboard');
+    }
+
+    // 4. Register Page
+    function renderRegister(container) {
+      container.innerHTML = `
+        <div class="auth-page-container animate-fade-in">
+          <div class="auth-card glass-panel">
+            <div class="auth-header">
+              <h2>註冊學習帳戶</h2>
+              <p>開啟您的線上學習之路</p>
+            </div>
+            <form onsubmit="handleRegisterSubmit(event)">
+              <div class="form-group">
+                <label>真實姓名</label>
+                <input type="text" id="regName" required class="form-input" placeholder="王小明">
+              </div>
+              <div class="form-group">
+                <label>電子信箱</label>
+                <input type="email" id="regEmail" required class="form-input" placeholder="name@example.com">
+              </div>
+              <div class="form-group">
+                <label>密碼</label>
+                <input type="password" id="regPassword" required class="form-input" placeholder="至少 6 位字元">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">註冊並登入</button>
+            </form>
+            <div class="auth-footer">
+              <span>已經有帳戶了？</span>
+              <a href="#" onclick="showPage('login')" class="auth-switch-link">立即登入</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const user = { name, email, role: 'student' };
+      state.currentUser = user;
+      localStorage.setItem('demo_user', JSON.stringify(user));
+      updateLayoutState();
+      showPage('dashboard');
+    }
+
+    // 5. Profile Page
+    function renderProfile(container) {
+      container.innerHTML = `
+        <div class="profile-container animate-fade-in">
+          <div class="profile-card glass-panel">
+            <div class="profile-avatar-large">${state.currentUser.name.charAt(0).toUpperCase()}</div>
+            <h2>${state.currentUser.name}</h2>
+            <span class="badge badge-indigo" style="margin-bottom: 2rem;">正式學生帳戶</span>
+            
+            <div class="profile-details-list">
+              <div class="profile-detail-item">
+                <i data-lucide="mail"></i>
+                <div class="detail-texts">
+                  <span class="detail-label">電子信箱</span>
+                  <span class="detail-value">${state.currentUser.email}</span>
+                </div>
+              </div>
+              <div class="profile-detail-item">
+                <i data-lucide="shield"></i>
+                <div class="detail-texts">
+                  <span class="detail-label">帳戶權限</span>
+                  <span class="detail-value">個人課程學習與進度解鎖</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="handleLogout()" class="btn btn-primary btn-block">登出帳戶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. Course Detail Page
+    let currentSelectedLecture = null;
+    function renderCourseDetail(container, courseId) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course) return showPage('catalog');
+
+      const enrolled = !!state.enrollments[courseId];
+      const completedList = state.enrollments[courseId] || [];
+      const totalLectures = course.syllabus.reduce((acc, m) => acc + m.lectures.length, 0);
+      const percent = totalLectures > 0 ? Math.round((completedList.length / totalLectures) * 100) : 0;
+
+      // Select active lecture
+      if (enrolled && course.syllabus.length > 0 && !currentSelectedLecture) {
+        currentSelectedLecture = course.syllabus[0].lectures[0];
+      }
+
+      container.innerHTML = `
+        <div class="detail-container animate-fade-in">
+          <a href="#" class="back-link" onclick="showPage('catalog')">
+            <i data-lucide="arrow-left"></i>
+            <span>返回探索大廳</span>
+          </a>
+
+          <div class="detail-layout">
+            <div class="detail-main">
+              ${enrolled && currentSelectedLecture ? `
+                <div class="video-player-section glass-panel">
+                  <video id="courseVideo" src="${currentSelectedLecture.videoUrl}" class="course-video-element" controls autoplay></video>
+                  <div class="video-details-bar">
+                    <span class="badge badge-indigo">播放中</span>
+                    <h3 id="videoTitle">${currentSelectedLecture.title}</h3>
+                  </div>
+                </div>
+              ` : `
+                <div class="course-hero-banner glass-panel" style="background-image: linear-gradient(rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.95)), url(${course.thumbnail});">
+                  <span class="badge badge-purple">${course.category}</span>
+                  <h1>${course.title}</h1>
+                  <p>${course.description}</p>
+                </div>
+              `}
+
+              <div class="course-about-section glass-panel">
+                <h2>關於課程</h2>
+                <p>${course.description}</p>
+              </div>
+            </div>
+
+            <div class="detail-sidebar">
+              ${!enrolled ? `
+                <div class="enrollment-card glass-panel">
+                  <span>超值優惠價</span>
+                  <h3 class="enroll-price">NT$ ${course.price.toLocaleString()}</h3>
+                  <button class="btn btn-primary btn-block" onclick="enrollCourse('${course.id}')">立即解鎖課程</button>
+                </div>
+              ` : `
+                <div class="progress-status-card glass-panel">
+                  <h3>您的學習進度</h3>
+                  <div class="progress-stats-box">
+                    <span class="p-accent">${completedList.length}</span> / ${totalLectures} 單元完成
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: ${percent}%;"></div>
+                  </div>
+                  <span style="color: var(--success); font-weight: 600;">${percent}%</span>
+                </div>
+              `}
+
+              <div class="syllabus-card glass-panel">
+                <h3>課程大綱</h3>
+                <div class="syllabus-list">
+                  ${course.syllabus.map(mod => `
+                    <div class="module-group">
+                      <div class="module-header">
+                        <span>${mod.title}</span>
+                      </div>
+                      <div class="lectures-list">
+                        ${mod.lectures.map(lec => {
+                          const isDone = completedList.includes(lec.id);
+                          const isActive = currentSelectedLecture && currentSelectedLecture.id === lec.id;
+                          return `
+                            <div class="lecture-item ${isActive ? 'active' : ''}" onclick="selectLecture('${course.id}', '${lec.id}')">
+                              <div class="lec-left">
+                                ${enrolled ? `
+                                  <span class="checkbox-btn ${isDone ? 'checked' : ''}" onclick="toggleLec('${course.id}', '${lec.id}', event)">
+                                    <i data-lucide="check-circle"></i>
+                                  </span>
+                                ` : `
+                                  <i data-lucide="lock" style="color: var(--text-muted)"></i>
+                                `}
+                                <span>${lec.title}</span>
+                              </div>
+                              <span>${lec.duration}</span>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function enrollCourse(courseId) {
+      if (!state.currentUser) {
+        showPage('login');
+        return;
+      }
+      state.enrollments[courseId] = [];
+      localStorage.setItem('demo_enrollments', JSON.stringify(state.enrollments));
+      currentSelectedLecture = null;
+      showPage('course-detail', courseId);
+    }
+
+    function toggleLec(courseId, lecId, e) {
+      e.stopPropagation();
+      let list = state.enrollments[courseId] || [];
+      const idx = list.indexOf(lecId);
+      if (idx > -1) {
+        list.splice(idx, 1);
+      } else {
+        list.push(lecId);
+      }
+      state.enrollments[courseId] = list;
+      localStorage.setItem('demo_enrollments', JSON.stringify(state.enrollments));
+      showPage('course-detail', courseId);
+    }
+
+    function selectLecture(courseId, lecId) {
+      const course = courses.find(c => c.id === courseId);
+      let foundLec = null;
+      course.syllabus.forEach(mod => {
+        const found = mod.lectures.find(l => l.id === lecId);
+        if (found) foundLec = found;
+      });
+      if (foundLec) {
+        currentSelectedLecture = foundLec;
+        showPage('course-detail', courseId);
+      }
+    }
+
+    // App Initialization
+    updateLayoutState();
+    showPage('catalog');
+  </script>
+</body>
+</html>
